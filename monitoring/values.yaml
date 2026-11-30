@@ -43,12 +43,4 @@ grafana:
       memory: 256Mi
 
 alertmanager:
-  enabled: true
-  alertmanagerSpec:
-    resources:
-      requests:
-        cpu: 25m
-        memory: 64Mi
-      limits:
-        cpu: 100m
-        memory: 128Mi
+  enabled: false

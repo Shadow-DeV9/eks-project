@@ -5,12 +5,10 @@ server:
   ingress:
     enabled: true
     ingressClassName: nginx
-
     annotations:
       cert-manager.io/cluster-issuer: letsencrypt-staging
       nginx.org/ssl-services: "argocd-server"
       nginx.org/ssl-redirect: "true"
-
     tls: true
 
 controller:
@@ -20,4 +18,10 @@ repoServer:
   replicas: 1
 
 applicationSet:
-  replicas: 1
+  enabled: false
+
+dex:
+  enabled: false
+
+notifications:
+  enabled: false

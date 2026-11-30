@@ -5,7 +5,7 @@ metadata:
   name: kubespace
 
 spec:
-  replicas: 3
+  replicas: 2
 
   selector:
     matchLabels:
@@ -17,7 +17,6 @@ spec:
         app: kubespace
 
     spec:
-      
       containers:
         - name: kubespace
           image: 343918153740.dkr.ecr.eu-north-1.amazonaws.com/senbonzakura-ecr:47c3a72d18a96c10deb46d0c82a21a34fb6796df
@@ -36,7 +35,7 @@ spec:
                 secretKeyRef:
                   name: kubespace-secret
                   key: APP_TOKEN
-            
+
           resources:
             requests:
               cpu: "100m"
@@ -44,8 +43,6 @@ spec:
             limits:
               cpu: "500m"
               memory: "128Mi"
-
-                  
 
           readinessProbe:
             httpGet:

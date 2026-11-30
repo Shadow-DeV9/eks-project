@@ -44,11 +44,11 @@ resource "aws_eks_node_group" "example" {
   node_group_name = "example"
   node_role_arn   = var.eks_node_role_arn
   subnet_ids      = var.private_subnet_ids
-  instance_types  = ["t3.medium"]
+  instance_types  = ["t3.small"]
 
   scaling_config {
     desired_size = 3
-    max_size     = 3
+    max_size     = 5
     min_size     = 2
   }
 
