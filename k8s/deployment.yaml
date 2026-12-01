@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: kubespace
-          image: 343918153740.dkr.ecr.eu-north-1.amazonaws.com/senbonzakura-ecr:47c3a72d18a96c10deb46d0c82a21a34fb6796df
+          image: 343918153740.dkr.ecr.eu-north-1.amazonaws.com/senbonzakura-ecr:d9e544e4ba1df2eb2e1d659a14f5fd7af0ddd243
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 3000
