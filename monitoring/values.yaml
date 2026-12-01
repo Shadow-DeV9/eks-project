@@ -1,9 +1,14 @@
 # kube-prometheus-stack configuration
 
+# CRDs are installed separately before this chart.
+crds:
+  enabled: false
+
 prometheus:
   prometheusSpec:
     retention: 7d
     replicas: 1
+
     resources:
       requests:
         cpu: 100m
@@ -11,6 +16,7 @@ prometheus:
       limits:
         cpu: 500m
         memory: 512Mi
+
     serviceMonitorSelectorNilUsesHelmValues: false
     serviceMonitorSelector: {}
 
@@ -27,6 +33,12 @@ prometheus:
 grafana:
   enabled: true
   replicas: 1
+
+  admin:
+    existingSecret: monitoring-grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
+
   persistence:
     enabled: true
     type: pvc
@@ -34,6 +46,7 @@ grafana:
     accessModes:
       - ReadWriteOnce
     size: 2Gi
+
   resources:
     requests:
       cpu: 50m
